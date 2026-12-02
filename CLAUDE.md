@@ -25,8 +25,23 @@ src/
   layouts/      # Page shells; Layout.astro imports global.css and sets <head> meta
   components/   # Reusable .astro components
   styles/       # global.css (Tailwind entry: @import "tailwindcss")
-public/         # Static assets served as-is (favicon, images, resume PDF)
+  content/      # Content collections (schema in src/content.config.ts)
+    works/      # One Markdown file per project; file name = URL slug
+    posts/      # Blog posts (external links, e.g. Medium)
+  data/         # Typed site content: profile.ts, about.ts, resume.ts, quick-bits.ts
+  assets/       # Images, optimised by Astro (brand, profile, about, works/<slug>, posts, resume)
+public/         # Static files served as-is (favicon, resume.pdf)
 ```
+
+## Content
+
+All portfolio content lives in `src/content/` and `src/data/`, separate from the design, so pages only read from it.
+
+- Projects: `getCollection('works')`, sorted by `data.order`; render the body with `render(entry)`. Images inside the Markdown use relative paths to `src/assets/works/<slug>/`.
+- Blog: `getCollection('posts')`. Posts link out (`data.url`) and have no body.
+- Profile, socials, About, resume and Quick Bits are plain TS exports from `src/data/`, with images imported so they can go straight into `<Image />`.
+- Every image needs meaningful alt text (stored next to it).
+- To add a project: add `src/content/works/<slug>.md` matching the schema, and put its images in `src/assets/works/<slug>/`.
 
 ## Conventions
 
