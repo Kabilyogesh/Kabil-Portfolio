@@ -17,6 +17,14 @@ Personal portfolio site. Static site built with **Astro 7**, **Tailwind CSS v4**
 
 Before considering a change done, run `npm run lint && npm run format:check && npm run build`.
 
+## Git workflow
+
+- `main` = **PROD** (Vercel production). `develop` = **DEV/TEST**.
+- Never commit directly to `main` or `develop`; both are protected and only accept PRs.
+- New work: branch from `develop` as `feature/<name>`, `fix/<name>` or `chore/<name>`, then open a PR into `develop`.
+- Releases: open a PR from `develop` → `main` once `develop` is stable. PRs into `main` from any other branch fail the _Release guard_ check.
+- CI (`.github/workflows/ci.yml`) runs lint, format check, type-check and build on every PR and push to `develop`/`main`; it must pass before merging.
+
 ## Project structure
 
 ```
