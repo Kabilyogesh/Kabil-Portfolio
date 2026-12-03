@@ -1,0 +1,23 @@
+name: Release guard
+
+# Only the develop branch may be merged into main (PROD).
+on:
+  pull_request:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  source-branch:
+    name: PR to main must come from develop
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check source branch
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          if [ "$HEAD_REF" != "develop" ]; then
+            echo "::error::PRs into main must come from 'develop' (got '$HEAD_REF')."
+            exit 1
+          fi
+          echo "Source branch is develop."
